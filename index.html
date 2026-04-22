@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+      content="Responsive single price grid component. Built with HTML and CSS. Frontend Mentor challenge." />
+    <link rel="icon" type="image/png" sizes="32x32"
+      href="./images/favicon-32x32.png">
+    <link rel="stylesheet" href="./css/index-min.css">
+    <title>Frontend Mentor | Single Price Grid Component</title>
+  </head>
+  <body>
+    <main class="main-block">
+      <section class="hero-section">
+        <h1 class="hero-title">Join our community</h1>
+        <h2 class="hero-subtitle">30-day, hassle-free money back guarantee</h2>
+        <p class="hero-text">Gain access to our full library of tutorials along
+          with expert code
+          reviews.
+          Perfect for any developers who are serious about honing their
+          skills.</p>
+      </section>
+      <section class="subscription-section">
+        <h3 class="subscription-title">Monthly Subscription</h3>
+        <div class="price-container">
+          <span class="price-value">&dollar;29</span>
+          <span class="price-period">per month</span>
+        </div>
+        <p class="subscription-text">
+          Full access for less than &dollar;1 a day
+        </p>
+        <button type="button" class="subscription-button">Sign Up</button>
+      </section>
+      <section class="features-section">
+        <h3 class="features-title">Why Us</h3>
+        <ul>
+          <li>Tutorials by industry experts</li>
+          <li>Peer &amp; expert code review</li>
+          <li>Coding exercises</li>
+          <li>Access to our GitHub repos</li>
+          <li>Community forum</li>
+          <li>Flashcard decks</li>
+          <li>New videos every week</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      const signUpBut = document.querySelector('.subscription-button')
+      signUpBut.addEventListener('click',()=>{
+        const oldNotification = document.querySelector('.pop-up')
+        if(oldNotification) oldNotification.remove()
+        const newNotification = document.createElement('div')
+        newNotification.classList.add('pop-up')
+        newNotification.textContent = 'Welcome! You’ve successfully signed up.'
+
+        document.body.appendChild(newNotification)
+        setTimeout(() => {
+          newNotification.classList.add('show');
+        }, 10);
+        setTimeout(() => {
+          newNotification.classList.remove('show');
+          setTimeout(() => newNotification.remove(), 400);
+        }, 3000);
+      })
+    })
+  </script>
+</html>

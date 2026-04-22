@@ -1,0 +1,187 @@
+@font-face {
+  font-family: "Karla";
+  src: url("../fonts/Karla/Karla-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --Teal-500: hsl(179, 62%, 43%);
+  --Green-400: hsl(71, 73%, 54%);
+  --Teal-100: hsl(204, 43%, 93%);
+  --Gray-500: hsl(218, 22%, 67%);
+  font-size: 16px;
+}
+body {
+  padding: clamp(3.84rem, 2.5194rem + 8.4507vw, 10.125rem) 2rem;
+  margin: 0;
+  font-family:
+    "Karla",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+  background-color: var(--Teal-100);
+  letter-spacing: -0.01em;
+}
+.main-block {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 39.75rem;
+  margin-inline: auto;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 15px hsl(from var(--Gray-500) h s l / 0.3);
+}
+
+.subscription-section,
+.features-section {
+  padding: 1.5rem;
+  color: var(--Teal-100);
+}
+.subscription-title,
+.features-title {
+  letter-spacing: -0.032em;
+  margin-block: 0;
+}
+
+/* hero-section */
+.hero-section {
+  background-color: white;
+  padding: 17px 1.5rem;
+}
+.hero-title {
+  font-size: 1.25rem;
+  color: var(--Teal-500);
+  margin-block: 11px 0;
+}
+.hero-subtitle {
+  color: var(--Green-400);
+  font-size: 1rem;
+  letter-spacing: -0.045em;
+  margin-block: 1.5rem 19px;
+}
+.hero-text {
+  font-size: 0.875rem;
+  color: var(--Gray-500);
+  line-height: 1.86;
+}
+
+/* subscription-section */
+.subscription-section {
+  background-color: var(--Teal-500);
+}
+.price-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 17px;
+}
+.price-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+.subscription-text {
+  margin-block: 7px 30px;
+}
+.subscription-button {
+  background-color: var(--Green-400);
+  color: white;
+  border: none;
+  width: 100%;
+  max-width: 263px;
+  height: 3rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: inherit;
+  box-shadow: 1px 0 2px 1px hsl(from var(--Green-400) h s l / 0.8);
+  transition:
+    transform 0.4s cubic-bezier(0.39, 1.575, 0.64, 1),
+    filter 0.3s ease;
+}
+.subscription-button:hover {
+  filter: brightness(1.2);
+  transform: scale(1.05) rotate(0.5deg);
+}
+.subscription-button:active {
+  transform: scale(0.95);
+  transition: transform 0.1s;
+}
+/* features section */
+.features-section {
+  background-color: hsl(from var(--Teal-500) h s l / 0.8);
+  padding-block-end: 11px;
+}
+ul {
+  list-style: none;
+  margin-inline: 0;
+  padding-inline: 0;
+  font-size: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-block-start: 19px;
+}
+/* pop-up */
+.pop-up {
+  position: fixed;
+  width: 300px;
+  height: max-content;
+  padding: 20px;
+  top: 25px;
+  left: 50%;
+  border-radius: 12px;
+  background-color: var(--Green-400);
+  color: white;
+  box-shadow: 1px 0 5px 2px hsl(from var(--Green-400) h s l / 0.8);
+  transform: translateX(-100%);
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pop-up.show {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+@media (min-width: 48rem) {
+  .main-block {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-section {
+    grid-column: span 2;
+    padding: 25px 41px;
+    letter-spacing: -0.016em;
+  }
+  .hero-title {
+    font-size: 1.5rem;
+    margin-block: 1rem 0;
+  }
+  .hero-subtitle {
+    font-size: 1.125rem;
+    letter-spacing: -0.012em;
+    margin-block: 1.5rem 10px;
+  }
+  .hero-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    margin-block-start: 0;
+  }
+  .subscription-section,
+  .features-section {
+    padding: 40px 40px 27px;
+  }
+  .subscription-section {
+    padding-inline: 41px;
+  }
+}
